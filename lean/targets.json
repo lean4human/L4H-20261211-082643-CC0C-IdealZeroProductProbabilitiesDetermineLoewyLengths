@@ -24,6 +24,30 @@
           "value": "判断有限交换主理想环的整条理想零积概率序列能否确定链环分量的个数以及它们的洛伊长度多重集。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper’s arities zero and one are outside the claim. Length one includes fields. If both decompositions are empty the conclusion is immediate, and a zero ring presented by an empty product cannot have the same probabilities as a nontrivial product.",
+        "correspondence": {
+          "conclusion": "The factor counts are equal and one bijection of their index sets pairs all factors of each Loewy length, preserving multiplicities.",
+          "correspondence": "The finite index types give the ordered tuples and factor families. The zero ideal is the bottom ideal, and rational cardinality ratios preserve exact equality.",
+          "definitions": "Definition Two dot One supplies the ordered ideal count. The opening of subsection Four dot Three supplies the least positive power of the unique maximal ideal that is zero.",
+          "hypotheses": "The two finite commutative rings with identity have all ideals principal, carry the specified finite chain ring decompositions, and have equal probabilities at every admissible arity.",
+          "reviewer": "site-review-E5gVLvirWZU6obSqsUSryqiZRYqQaR1jbfOVYX-IsCE",
+          "scope": "This is the full recovery implication posed by Chakraborty and Patra. The statement does not assert isomorphism of the factors or claim a solution to any of the separate questions in Section Ten.",
+          "source_statement": "Section Four, subsection Three, Conjecture Four dot Eleven on page thirteen asks whether equality of the full probability sequences for the given finite principal ideal rings recovers the counts and lengths of their finite chain factors."
+        },
+        "dependencies": "The target imports Mathlib to express ideal products and powers, finite cardinalities, ring equivalences and equivalences of indices. It invokes no external theorem about recovery of the Loewy lengths.",
+        "domains": "Both base rings and every factor are finite commutative rings with identity. Factor indices use finite types, and the probability uses ordered tuples of ideals at natural arities at least two.",
+        "evidence": {
+          "audit_sha256": "3be3f7435332b523f8d553b7579f2b5c4b11bf6b3d4c49bd0e68a9c26bbe067b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f8948dab82f88baacd9afd764a37576d80859cf3aab5542fa004fae290beec3"
+        },
+        "nonvacuity": "The same finite field on both sides with its one component decomposition satisfies the chain property, has Loewy length one and gives equal probabilities at all arities.",
+        "preparer": "site-publication-351975d1fc1e2a48cf5c51f4276bd8fd70ec254f",
+        "reviewer": "site-review-E5gVLvirWZU6obSqsUSryqiZRYqQaR1jbfOVYX-IsCE",
+        "source_sha256": "26f973cf161d50195776d537503e4abeddd78c31628331e9c99ff2cd70f91444",
+        "target_digest": "e7818898369f812cf9034ff6a13c18fed7e80dc8ced94c25fdfe99bfe6212d41"
+      },
       "source": {
         "authors": [
           "Sukrit Chakraborty",
@@ -35,7 +59,7 @@
         "revision": "351975d1fc1e2a48cf5c51f4276bd8fd70ec254f",
         "sha256": "26f973cf161d50195776d537503e4abeddd78c31628331e9c99ff2cd70f91444"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e7818898369f812cf9034ff6a13c18fed7e80dc8ced94c25fdfe99bfe6212d41"
     }
   }
