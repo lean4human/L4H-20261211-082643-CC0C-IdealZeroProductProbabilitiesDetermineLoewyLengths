@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ and $S$ be finite commutative rings with identity in which every ideal is principal.",
+      "id": "ring-domains",
+      "lean_fragment": "  ∀ (R S : Type) [CommRing R] [CommRing S] [Finite R] [Finite S]\n    (m ell : ℕ) (A : Fin m → Type) (B : Fin ell → Type)\n    [∀ i, CommRing (A i)] [∀ j, CommRing (B j)]\n    [∀ i, Finite (A i)] [∀ j, Finite (B j)]\n    (a : Fin m → ℕ) (b : Fin ell → ℕ),\n    (∀ I : Ideal R, ∃ r : R, I = Ideal.span ({r} : Set R)) →\n    (∀ J : Ideal S, ∃ s : S, J = Ideal.span ({s} : Set S)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix ring isomorphisms\n$$\nR \\cong \\prod_{i=1}^{m} R_i,\\qquad S \\cong \\prod_{j=1}^{\\ell} S_j,\n$$\nwhere each $R_i$ and $S_j$ is a finite chain ring, meaning its ideals are linearly ordered by inclusion.",
+      "id": "chain-factor-decompositions",
+      "lean_fragment": "    Nonempty (R ≃+* (∀ i : Fin m, A i)) →\n    Nonempty (S ≃+* (∀ j : Fin ell, B j)) →\n    (∀ i, hasLoewyLength (A i) (a i)) →\n    (∀ j, hasLoewyLength (B j) (b j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite chain ring $A$ with unique maximal ideal $M_A$, write $L(A)$ for the least positive integer $n$ with $M_A^n=(0)$.",
+      "id": "loewy-length",
+      "lean_fragment": "  let hasLoewyLength := fun (A : Type) [CommRing A] (n : ℕ) =>\n    (∀ I J : Ideal A, I ≤ J ∨ J ≤ I) ∧\n      ∃ M : Ideal A,\n        M.IsMaximal ∧\n        (∀ N : Ideal A, N.IsMaximal → N = M) ∧\n        0 < n ∧ M ^ n = ⊥ ∧\n        (∀ t : ℕ, 0 < t → t < n → M ^ t ≠ ⊥)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite commutative ring $A$, let $\\mathcal I(A)$ be the set of all ideals of $A$. For each integer $k\\ge 2$, define\n$$\n\\zeta_k(A)=\n\\frac{\\left|\\left\\{(I_1,\\ldots,I_k)\\in\\mathcal I(A)^k : I_1\\cdots I_k=(0)\\right\\}\\right|}\n     {|\\mathcal I(A)|^k}.\n$$\nThe tuples are ordered, repetitions are allowed, and the sample includes both the zero and unit ideals.",
+      "id": "ordered-ideal-probability",
+      "lean_fragment": "  let zeta := fun (A : Type) [CommRing A] (k : ℕ) =>\n    (Nat.card {I : Fin k → Ideal A // Finset.univ.prod I = ⊥} : ℚ) /\n      (Nat.card (Ideal A) : ℚ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of rings and decompositions described in the assumptions, suppose that\n$$\n\\zeta_k(R)=\\zeta_k(S)\\qquad\\text{for every integer }k\\ge 2.\n$$",
+      "id": "equal-entire-sequence",
+      "lean_fragment": "    (∀ k : ℕ, 2 ≤ k → zeta R k = zeta S k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $m=\\ell$ and that there is a bijection\n$$\n\\sigma:\\{1,\\ldots,m\\}\\longrightarrow\\{1,\\ldots,\\ell\\}\n$$\nsuch that $L(R_i)=L(S_{\\sigma(i)})$ for every $i\\in\\{1,\\ldots,m\\}$. In particular, the multisets of Loewy lengths agree, including multiplicities.",
+      "id": "matching-counts-and-lengths",
+      "lean_fragment": "    m = ell ∧ ∃ e : Fin m ≃ Fin ell, ∀ i, a i = b (e i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-351975d1fc1e2a48cf5c51f4276bd8fd70ec254f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the inverse question for two finite commutative principal ideal rings with specified decompositions into finite chain rings. It asks whether agreement at every sampling size of at least two forces equally many factors and a pairing that preserves their Loewy lengths.",
+      "credit": "Sukrit Chakraborty and Sourav Kanti Patra posed the conjecture in the first arXiv version of Ideal Zero-Product Probability in Finite Commutative Rings, on page thirteen in the subsection on finite chain rings.",
+      "motivation": "For a finite chain ring the ideal zero-product probability depends only on its Loewy length. The probabilities multiply across finite direct products, which raises the inverse question of whether the whole sequence recovers the multiplicity of each length.",
+      "statement": "For every pair of rings and decompositions described in the assumptions, suppose that\n$$\n\\zeta_k(R)=\\zeta_k(S)\\qquad\\text{for every integer }k\\ge 2.\n$$\nThe conjecture asserts that $m=\\ell$ and that there is a bijection\n$$\n\\sigma:\\{1,\\ldots,m\\}\\longrightarrow\\{1,\\ldots,\\ell\\}\n$$\nsuch that $L(R_i)=L(S_{\\sigma(i)})$ for every $i\\in\\{1,\\ldots,m\\}$. In particular, the multisets of Loewy lengths agree, including multiplicities.",
+      "title": "Recovering Loewy lengths from ideal zero-product probabilities"
+    },
+    "zh": {
+      "contribution": "本题对两个给定有限链环分解的有限含幺交换主理想环表述这一逆向问题。若每个至少为二的抽样阶数下两环的概率都相同，猜想断言分量数相同，且可以将分量一一配对，使对应的洛伊长度相等。",
+      "credit": "Sukrit Chakraborty 与 Sourav Kanti Patra 在预印本《Ideal Zero-Product Probability in Finite Commutative Rings》第一版第十三页的有限链环小节提出这一猜想。",
+      "motivation": "对有限链环，理想零积概率只由洛伊长度决定。有限直积的理想零积概率等于各分量概率的乘积，因此可以反过来问，整条概率序列能否恢复每个长度的出现次数。",
+      "statement": "对满足上述假设的任意两个环及其分解，若\n$$\n\\zeta_k(R)=\\zeta_k(S)\\qquad\\text{对每个整数 }k\\ge 2,\n$$\n则猜想断言 $m=\\ell$，并且存在双射\n$$\n\\sigma:\\{1,\\ldots,m\\}\\longrightarrow\\{1,\\ldots,\\ell\\},\n$$\n使得对每个 $i\\in\\{1,\\ldots,m\\}$ 都有 $L(R_i)=L(S_{\\sigma(i)})$。也就是说，两侧链环分量的洛伊长度多重集相同，每个长度的出现次数也相同。",
+      "title": "由理想零积概率恢复链环分量的洛伊长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082643-CC0C-IdealZeroProductProbabilitiesDetermineLoewyLengths",
+  "review_scope": {
+    "boundary_cases": "The paper’s arities zero and one are outside the claim. Length one includes fields. If both decompositions are empty the conclusion is immediate, and a zero ring presented by an empty product cannot have the same probabilities as a nontrivial product.",
+    "correspondence": {
+      "conclusion": "The factor counts are equal and one bijection of their index sets pairs all factors of each Loewy length, preserving multiplicities.",
+      "correspondence": "The finite index types give the ordered tuples and factor families. The zero ideal is the bottom ideal, and rational cardinality ratios preserve exact equality.",
+      "definitions": "Definition Two dot One supplies the ordered ideal count. The opening of subsection Four dot Three supplies the least positive power of the unique maximal ideal that is zero.",
+      "hypotheses": "The two finite commutative rings with identity have all ideals principal, carry the specified finite chain ring decompositions, and have equal probabilities at every admissible arity.",
+      "reviewer": "site-review-E5gVLvirWZU6obSqsUSryqiZRYqQaR1jbfOVYX-IsCE",
+      "scope": "This is the full recovery implication posed by Chakraborty and Patra. The statement does not assert isomorphism of the factors or claim a solution to any of the separate questions in Section Ten.",
+      "source_statement": "Section Four, subsection Three, Conjecture Four dot Eleven on page thirteen asks whether equality of the full probability sequences for the given finite principal ideal rings recovers the counts and lengths of their finite chain factors."
+    },
+    "dependencies": "The target imports Mathlib to express ideal products and powers, finite cardinalities, ring equivalences and equivalences of indices. It invokes no external theorem about recovery of the Loewy lengths.",
+    "domains": "Both base rings and every factor are finite commutative rings with identity. Factor indices use finite types, and the probability uses ordered tuples of ideals at natural arities at least two.",
+    "nonvacuity": "The same finite field on both sides with its one component decomposition satisfies the chain property, has Loewy length one and gives equal probabilities at all arities.",
+    "preparer": "site-publication-351975d1fc1e2a48cf5c51f4276bd8fd70ec254f",
+    "reviewer": "site-review-E5gVLvirWZU6obSqsUSryqiZRYqQaR1jbfOVYX-IsCE",
+    "source_sha256": "26f973cf161d50195776d537503e4abeddd78c31628331e9c99ff2cd70f91444",
+    "target_digest": "e7818898369f812cf9034ff6a13c18fed7e80dc8ced94c25fdfe99bfe6212d41"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sukrit Chakraborty",
+      "Sourav Kanti Patra"
+    ],
+    "locator": "Section Four, subsection Three, Conjecture Four dot Eleven, printed page thirteen",
+    "path": "README.md",
+    "prior_credit": "Sukrit Chakraborty and Sourav Kanti Patra proposed this conjecture in the first arXiv version of Ideal Zero-Product Probability in Finite Commutative Rings.",
+    "revision": "351975d1fc1e2a48cf5c51f4276bd8fd70ec254f",
+    "sha256": "26f973cf161d50195776d537503e4abeddd78c31628331e9c99ff2cd70f91444"
+  },
+  "source_digest": "26f973cf161d50195776d537503e4abeddd78c31628331e9c99ff2cd70f91444",
+  "sources": {
+    "README.md": {
+      "sha256": "26f973cf161d50195776d537503e4abeddd78c31628331e9c99ff2cd70f91444"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let zeta := fun (A : Type) [CommRing A] (k : ℕ) =>\n    (Nat.card {I : Fin k → Ideal A // Finset.univ.prod I = ⊥} : ℚ) /\n      (Nat.card (Ideal A) : ℚ) ^ k\n  let hasLoewyLength := fun (A : Type) [CommRing A] (n : ℕ) =>\n    (∀ I J : Ideal A, I ≤ J ∨ J ≤ I) ∧\n      ∃ M : Ideal A,\n        M.IsMaximal ∧\n        (∀ N : Ideal A, N.IsMaximal → N = M) ∧\n        0 < n ∧ M ^ n = ⊥ ∧\n        (∀ t : ℕ, 0 < t → t < n → M ^ t ≠ ⊥)\n  ∀ (R S : Type) [CommRing R] [CommRing S] [Finite R] [Finite S]\n    (m ell : ℕ) (A : Fin m → Type) (B : Fin ell → Type)\n    [∀ i, CommRing (A i)] [∀ j, CommRing (B j)]\n    [∀ i, Finite (A i)] [∀ j, Finite (B j)]\n    (a : Fin m → ℕ) (b : Fin ell → ℕ),\n    (∀ I : Ideal R, ∃ r : R, I = Ideal.span ({r} : Set R)) →\n    (∀ J : Ideal S, ∃ s : S, J = Ideal.span ({s} : Set S)) →\n    Nonempty (R ≃+* (∀ i : Fin m, A i)) →\n    Nonempty (S ≃+* (∀ j : Fin ell, B j)) →\n    (∀ i, hasLoewyLength (A i) (a i)) →\n    (∀ j, hasLoewyLength (B j) (b j)) →\n    (∀ k : ℕ, 2 ≤ k → zeta R k = zeta S k) →\n    m = ell ∧ ∃ e : Fin m ≃ Fin ell, ∀ i, a i = b (e i)\n",
+    "state": "preparing",
+    "target_digest": "e7818898369f812cf9034ff6a13c18fed7e80dc8ced94c25fdfe99bfe6212d41"
+  },
+  "target_id": "proposition"
+}
